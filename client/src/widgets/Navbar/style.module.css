@@ -1,0 +1,94 @@
+.container {
+  background-color: var(--bg-primary);
+  padding: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  box-shadow: 0 2px 4px var(--shadow-color);
+  transition: max-height 0.3s ease;
+}
+
+/* Мобильное меню скрыто по умолчанию */
+.container.open {
+  max-height: 500px; /* Достаточно большое значение */
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Для больших экранов */
+@media (min-width: 601px) {
+  .container {
+    max-height: none;
+    flex-direction: row;
+    align-items: center;
+  }
+  .hamburger {
+    display: none;
+  }
+}
+
+.link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.link:hover {
+  background-color: var(--btn-bg-hover);
+  color: var(--btn-text);
+  border-color: var(--accent-color);
+}
+
+.link.active {
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--shadow-color);
+}
+
+.name {
+  font-weight: 600;
+  padding: 0 0.5rem;
+}
+
+/* Кнопка гамбургер */
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  user-select: none;
+  padding: 0 0.5rem;
+}
+
+/* Показать гамбургер на маленьких экранах */
+@media (max-width: 600px) {
+  .hamburger {
+    display: block;
+  }
+  .container {
+    max-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 1rem;
+  }
+  .container.open {
+    max-height: 1000px; /* Должно быть больше чем всего контента */
+  }
+  .link {
+    width: 100%;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--shadow-color);
+  }
+  .name {
+    padding: 1rem 0;
+  }
+}

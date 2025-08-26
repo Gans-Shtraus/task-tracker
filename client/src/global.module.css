@@ -1,0 +1,30 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /* Основные цвета */
+  --color-black: #00000070;
+  --color-yellow: #ffd900a4;
+
+  /* Фоновые цвета */
+  --bg-primary: var(--color-black);
+  --bg-secondary: #1a1a1a; /* Темный серо-черный */
+
+  /* Цвет текста */
+  --text-primary: var(--color-yellow);
+  --text-secondary: #f5f5b5; /* Светло-жёлтый оттенок для текста */
+
+  /* Кнопки */
+  --btn-bg: var(--color-yellow);
+  --btn-text: var(--color-black);
+  --btn-bg-hover: #e6c200; /* Тёмно-жёлтый при наведении */
+
+  /* Акценты и бордюры */
+  --accent-color: #ffea00; /* Яркий жёлтый */
+  --border-color: #333333;
+
+  /* Тени (например, для кнопок или контейнеров) */
+  --shadow-color: rgba(255, 215, 0, 0.4); /* Жёлтая полупрозрачная тень */
+}
